@@ -4,7 +4,7 @@ import google.generativeai as genai
 # ==========================================
 # 1. PAGE SETUP & GLOSSY CSS THEME (RXCODY)
 # ==========================================
-st.set_page_config(page_title="RXCODY AI", page_icon="🤖", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="RXCODY AI", page_icon="", layout="wide", initial_sidebar_state="collapsed")
 
 # Custom CSS for Glassmorphism & Glossy Vibe
 st.markdown("""
@@ -100,7 +100,7 @@ def login_page():
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
         st.markdown("<br>", unsafe_allow_html=True)
-        tab1, tab2, tab3 = st.tabs(["📧 Email", "📱 Phone", "🕵️ Guest (No Save)"])
+        tab1, tab2, tab3 = st.tabs([" Email", " Phone", " Guest (No Save)"])
         
         with tab1:
             st.text_input("Enter Email ID", placeholder="user@example.com")
@@ -131,10 +131,10 @@ def login_page():
 def main_app():
     # ---- SIDEBAR (Left Menu) ----
     with st.sidebar:
-        st.markdown("### ⚙️ RXCODY Settings")
+        st.markdown("###  RXCODY Settings")
         
         # User Instruction Panel
-        st.markdown("#### 🧠 AI Instructions")
+        st.markdown("####  AI Instructions")
         new_instruction = st.text_area(
             "Give custom instructions to AI:", 
             value=st.session_state.system_instruction,
@@ -147,18 +147,18 @@ def main_app():
         st.write("---")
         
         # Chat History Panel
-        st.markdown("#### 🕒 Saved Chats")
+        st.markdown("####  Saved Chats")
         if st.session_state.user_mode == "guest":
             st.warning("History saving is disabled in Guest Mode.")
         else:
-            st.button("📝 Project Notes")
-            st.button("💻 UI Error Debugging")
+            st.button(" Project Notes")
+            st.button(" UI Error Debugging")
             if st.button("➕ Clear Chat"):
                 st.session_state.chat_session.history.clear()
                 st.rerun()
             
         st.write("---")
-        if st.button("🚪 Logout"):
+        if st.button(" Logout"):
             st.session_state.logged_in = False
             st.session_state.chat_history = []
             st.rerun()
@@ -211,7 +211,7 @@ def main_app():
                 if st.session_state.user_mode == "registered":
                     st.session_state.chat_history.append({"user": user_input, "ai": response.text})
             except Exception as e:
-                st.error(f"❌ Connection Error: {e}")
+                st.error(f" Connection Error: {e}")
 
 # ==========================================
 # 5. APP ROUTING
